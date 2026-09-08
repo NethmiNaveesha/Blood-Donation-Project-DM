@@ -119,7 +119,10 @@ class OracleConnection {
             } elseif ($this->status['driver'] === 'pdo_oci' && $this->conn) {
                 $stmt = $this->conn->prepare($sql);
                 $stmt->execute($bindings);
-                return $stmt->fetchAll(PDO::FETCH_ASSOC);
+                $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                return array_map(function($r) {
+                    return array_change_key_case($r, CASE_LOWER);
+                }, $rows);
             }
         } catch (\Throwable $e) {
             // Silently suppress in production; return empty collection

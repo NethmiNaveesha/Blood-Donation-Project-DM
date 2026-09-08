@@ -111,7 +111,7 @@
                             <small class="text-secondary">Core Clinical Schema & Transactional Control</small>
                         </div>
                     </div>
-                    <?php if ($oracleConn['connected']): ?>
+                    <?php if ($oracleStatus['connected']): ?>
                         <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
                             <i class="fa-solid fa-check-circle me-1"></i> Operational
                         </span>
@@ -125,8 +125,8 @@
                     <div class="p-3 bg-light rounded-3 mb-3 small">
                         <div class="d-flex justify-content-between mb-1">
                             <span class="text-secondary">Service Status:</span>
-                            <span class="fw-semibold <?= $oracleConn['connected'] ? 'text-success' : 'text-secondary' ?>">
-                                <?= $oracleConn['connected'] ? 'Online & Synchronized' : 'Ready for Connection' ?>
+                            <span class="fw-semibold <?= $oracleStatus['connected'] ? 'text-success' : 'text-secondary' ?>">
+                                <?= $oracleStatus['connected'] ? 'Online & Synchronized' : 'Ready for Connection' ?>
                             </span>
                         </div>
                         <div class="d-flex justify-content-between mb-1">
@@ -135,7 +135,7 @@
                         </div>
                         <div class="d-flex justify-content-between">
                             <span class="text-secondary">System Message:</span>
-                            <span class="text-truncate" style="max-width: 250px;"><?= htmlspecialchars($oracleConn['user_friendly_msg'] ?? 'Operational') ?></span>
+                            <span class="text-truncate" style="max-width: 250px;"><?= htmlspecialchars($oracleStatus['user_friendly_msg'] ?? 'Operational') ?></span>
                         </div>
                     </div>
 
