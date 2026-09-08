@@ -11,9 +11,9 @@ return [
     'oracle' => [
         'host'        => 'localhost',
         'port'        => '1521',
-        'service'     => 'XE', // Or XEPDB1
-        'username'    => 'LIFELINE_ADMIN',
-        'password'    => 'Lifeline@2026',
+        'service'     => 'LifeLineConnect_PDB', // Or XEPDB1
+        'username'    => 'LLC_ADMIN',
+        'password'    => 'admin',
         'charset'     => 'AL32UTF8',
         'driver'      => 'auto', // 'auto', 'oci8', or 'pdo_oci'
         'timeout'     => 5,
