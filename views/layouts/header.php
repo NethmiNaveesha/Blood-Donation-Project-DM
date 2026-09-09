@@ -121,6 +121,7 @@ $flashToast = \App\Helpers\Session::getToast();
                 <li class="nav-item">
                     <a class="nav-link <?= $currentRoute === 'hospital' ? 'active' : '' ?>" href="index.php?route=hospital">
                         <i class="fa-solid fa-hospital me-1"></i> Hospital Requests
+                        <i class="fa-solid fa-hospital me-1"></i> Hospitals & Requests
                     </a>
                 </li>
                 <li class="nav-item">

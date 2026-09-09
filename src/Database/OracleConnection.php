@@ -129,7 +129,38 @@ class OracleConnection {
             return [];
         }
 
-        return [];
+    }
+
+    /**
+     * Execute a DML statement (INSERT, UPDATE, DELETE) with auto-commit
+     */
+    public function execute(string $sql, array $bindings = []): bool {
+        if (!$this->status['connected'] || !$this->conn) {
+            return false;
+        }
+
+        try {
+            if ($this->status['driver'] === 'oci8') {
+                $stmt = @oci_parse($this->conn, $sql);
+                if (!$stmt) {
+                    return false;
+                }
+                foreach ($bindings as $key => &$val) {
+                    $paramName = (strpos($key, ':') === 0) ? $key : (':' . $key);
+                    @oci_bind_by_name($stmt, $paramName, $val);
+                }
+                $result = @oci_execute($stmt, OCI_COMMIT_ON_SUCCESS);
+                @oci_free_statement($stmt);
+                return (bool)$result;
+            } elseif ($this->status['driver'] === 'pdo_oci') {
+                $stmt = $this->conn->prepare($sql);
+                return (bool)$stmt->execute($bindings);
+            }
+        } catch (\Throwable $e) {
+            return false;
+        }
+
+        return false;
     }
 
     /**

@@ -1,8 +1,3 @@
--- =============================================================================
--- LifeLine Connect - Oracle Sample Data Population
--- NIBM HDSE 26.1 - Data Management 2 Coursework
--- Realistic Sri Lankan Blood Bank Network Dataset
--- =============================================================================
 
 -- 1. HOSPITALS
 INSERT INTO hospitals (hospital_name, registration_no, city, district, contact_no, emergency_hotline, email)
